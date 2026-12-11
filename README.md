@@ -24,7 +24,15 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 **Procedure**
 
-/* write all the steps invloved */
+1.Open Quartus and create a new Verilog file.
+
+2.Copy and paste the corrected code and save the file.
+
+3.Compile the program to check for errors.
+
+4.Generate the RTL schematic and timing diagram.
+
+5.Simulate the design to verify the serial shift operation.
 
 **PROGRAM**
 
@@ -32,9 +40,32 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
  Developed by: RegisterNumber:
 */
+```
+module exp10(clk, sin, q);
+    input clk;
+    input sin;
+    output [3:0] q;
+    reg [3:0] q;
+
+    always @(posedge clk) begin
+        q[0] <= sin;
+        q[1] <= q[0];
+        q[2] <= q[1];
+        q[3] <= q[2];  
+    end
+endmodule
+```
 
 **RTL LOGIC FOR 4 Bit Ripple Counter**
 
+<img width="1216" height="582" alt="image" src="https://github.com/user-attachments/assets/702e313f-5850-4444-aa29-cee3418630d1" />
+
+
 **TIMING DIGRAMS FOR 4 Bit Ripple Counter**
 
+<img width="1921" height="1201" alt="image" src="https://github.com/user-attachments/assets/39ff6dd2-e366-47b5-bc19-0df2eb54d898" />
+
+
 **RESULTS**
+
+Thus, the Serial-In Serial-Out shift register is implemented and verified.
